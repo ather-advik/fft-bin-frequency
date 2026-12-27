@@ -2,7 +2,7 @@
 
 Map an FFT bin to frequency with sample rate and transform length.
 
-Category: Scientific. Experimental educational software; AI assistance was used.
+Category: Scientific. 
 
 ## Run
 
