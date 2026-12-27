@@ -1,18 +1,26 @@
 # fft-bin-frequency
 
-Map an FFT bin to frequency with sample rate and transform length.
+Convert a one-sided FFT bin index to its frequency in hertz.
 
-Category: Scientific. 
+## Python API
 
-## Run
+```python
+from fft_bin_frequency import solve
+frequency_hz = solve(bin_index, sample_rate, n)
+```
 
-`python -m unittest discover -s tests -v`
+`bin_index` is an integer bin from zero through `n // 2`, `sample_rate` is in samples per second, and `n` is the FFT length. The result is `bin_index * sample_rate / n`.
 
-From the repository root in PowerShell, run:
+```python
+from fft_bin_frequency import solve
+print(solve(4, 8000, 1024))  # 31.25 Hz
+```
+
+This helper covers the nonnegative half of a real-valued FFT spectrum. Inputs must describe a valid positive sample rate and transform length.
+
+## Tests
 
 ```powershell
 $env:PYTHONPATH = "src"
 py -m unittest discover -s tests -v
 ```
-
-Import the project-specific `solve` function from the package named in its source folder. The test file contains the verified reference input and expected result.
